@@ -1,0 +1,15 @@
+﻿# Build outputs & binaries
+*.exe
+*.dll
+*.pdb
+*.zip
+bin/
+obj/
+publish/
+
+# Logs & local config
+*.log
+*.bak
+*.tmp
+config.json
+settings.json
