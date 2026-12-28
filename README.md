@@ -1,10 +1,10 @@
 # VictusUtilities (`V4_10_17`)
 
-A unified, tray-first **supported 1-zone HP Victus models** companion combining **RGB Studio** (18 WMI keyboard lighting modes) and **Battery Doctor** (HP WMI `0x2B` battery charge limiter) with a **Acrylic-style glassmorphic** optical UI.
+A unified, tray-first companion for **supported 1-zone HP Victus models** combining **RGB Studio** (18 WMI keyboard lighting modes) and **Battery Doctor** (HP WMI `0x2B` battery charge limiter) in an **Acrylic-style glassmorphism UI** with dynamic RGB-synced accent tinting.
 
 ## What's Included
 
-- **RGB STUDIO tab:** Full RGB player view (`148×148` Snell's-law optical orb, `CurrentsCanvas` streamlines, 18 modes, drag-and-drop Preset Queue, lock startup mode, and quick Palette button to open **Color Studio**).
+- **RGB STUDIO tab:** Full RGB player view (`148×148` optical orb, `CurrentsCanvas` streamlines, 18 modes, drag-and-drop Preset Queue, lock startup mode, and quick Palette button to open **Color Studio**).
 - **BATTERY DOCTOR tab:** Live `%`, Watts, Voltage, Health `%`, raw EC `0x2B` readback, `Enable Charge Limiter`, `Bypass to 100%`, `Stop / Resume` thresholds (default `80% / 75%`), Shutdown/Standby mode pills (`Inhibit` recommended on supported Victus boards), `Allow Off-Charge Below` floor (`40%`), `Restore Auto on Exit`, and manual WMI `0x2B` diagnostics.
 - **SYSTEM tab:** Original RGB power/idle controls, **VictusUtilities** Windows Startup task toggle (Task Scheduler COM, zero console flashes), and version footer (`V4_10_17`).
 
@@ -42,6 +42,7 @@ Found a bug or want to report compatibility on another HP Victus/OMEN model? Ope
 
 ## Credits & Inspirations
 
+- **[kralonur/hp-charge-limit-rs](https://github.com/kralonur/hp-charge-limit-rs)** — Direct inspiration for Battery Doctor and implementing HP firmware battery charge limiting (originally discovered via `r/HPVictus`).
 - **[P4R1H/ohman](https://github.com/P4R1H/ohman)** — Inspiration for lightweight, bloat-free HP Victus hardware control and coexistence testing around shared `hpqBIntM` WMI calls.
 - **[OmenCore](https://github.com/theantipopau/omencore)** — Reference for HP OMEN/Victus community tooling and OMEN Gaming Hub replacement workflows.
 - **HP WMI (`hpqBIntM`) Research Community** — Open documentation and reverse-engineering efforts around BIOS WMI interfaces (`0x2B` battery charge limit, `0x20009` keyboard RGB lighting).
