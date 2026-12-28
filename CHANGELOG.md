@@ -1,117 +1,40 @@
-# VictusUtilities — Chronological Changelog (`V4_10_17`)
+# Changelog
 
-## Versioning Guide (For Any AI / Contributor)
+All notable changes to **VictusUtilities** are documented in this file.
 
-Use the format **`V<Iteration>_<Major>_<Minor>`** (underscores, no dots):
+## Versioning
 
-- **`Iteration` (`V4`):** Incremented **only** on a full visual/UI aesthetic revision (`1` = original baseline UI, `2` = WinUI 3 / smoked-glass Acrylic & *Currents* streamlines, `3` = foggy translucent Liquid Glass + player-style UI, `4` = smoky dark contour glass mixing ColorOS 17 notification aesthetic + Liquid Glass UI).
-- **`Major` (`10`):** Incremented by `+1` for each **new feature, new tab, new lighting/control mode, hardware shortcut, or structural overhaul** (e.g., Battery Doctor, OMEN → Calculator shortcut, Curated Patterns overhaul, Snell's-law optical orb lens, fluid spring physics).
-- **`Minor` (`17`):** Incremented by `+1` for each **bug fix, compile fix, icon/build-script fix, UI alignment/polish pass, dead-code removal, or performance/memory optimization** — **and RESETS to `0` whenever `Major` increments** (e.g., `9.15` → next major = `10.0`).
-
-**Rules when bumping the version:**
-1. Update `public const string AppVersion` in `VictusUtilities.cs` (this automatically updates the window title and the **SYSTEM** tab footer).
-2. Append new dated row(s) to the table below (`Date | Account / Source | Type | Change`) and update the running totals.
-3. Update the version badge in `README.md`.
-4. Never retroactively invent missing counts for truncated/lost history; document gaps under **Missing / Truncated History** below.
+Versions follow the `V<Iteration>_<Major>_<Minor>` format:
+- **Iteration (`4`):** Visual and UI architecture generation (Acrylic-style glassmorphism).
+- **Major (`10`):** Feature milestones within the current iteration.
+- **Minor (`17`):** Fixes, refinements, and incremental improvements (resets to `0` on each Major bump).
 
 ---
 
-## Missing / Truncated History
+## [V4_10_17] — 2026-12-28
 
-- **2026-11-23 (Account A, *CPU Idle Temperature Spike Diagnosis*, turns 1–56 of 82):** Not accessible in the transcript tool. Because of this gap, the initial creation of `VictusRgbStudio`, `hpqBIntM` WMI controller, `build.bat` / `build_exe.bat`, headless tray architecture, Screen Ambilight (`ModeIndex == 6`), Music Visualizer (`ModeIndex == 5`), Preset Queue + startup lock, and `GlassColorPicker` **cannot** be itemized row-by-row from surviving transcripts and are excluded from the verified `Major`/`Minor` counts below.
-- Individual turns on **2026-11-23** do not carry per-turn timestamps; all rows from that thread share the conversation date.
-- Two unrelated **2026-11-24** conversations mentioning "Liquid Glass" on Account A (*Liquid Glass Effect Enhancement* and *Liquid Glass Aesthetic Implementation*) covered a cakeshop website and are excluded.
+### Major 10 — Feature Milestones
+- **Battery Doctor (`0x2B`):** Added HP WMI `0x2B` battery charge limiter with live telemetry (`%`, Watts, Voltage, Health `%`), raw EC readback, `Bypass to 100%`, configurable `Stop / Resume` thresholds (`80% / 75%` default), Shutdown/Standby modes (`Inhibit`, `Hold`, `Keep`, `Auto`), `Allow Off-Charge Below` floor (`40%`), and `Restore Auto on Exit`.
+- **Project Rename:** Rebranded from `VictusRgbStudio` to `VictusUtilities` to reflect unified RGB and battery hardware management.
+- **Keypress Flash Rainbow Mode:** Added a smooth `Rainbow` RGB cycle toggle for Keypress Flash.
+- **OMEN Key Shortcut:** Added read-only WMI window toggle shortcut (OMEN key -> Calculator).
+- **Curated Patterns Overhaul:** Grouped 8 curated presets into a single draggable/lockable slot with conditional `Curated` and `Shuffle` pills and configurable shuffle interval.
+- **UI Physics & Transitions:** Added fluid spring button physics and smoother view transitions across tabs.
 
----
-
-## Chronological Changelog (Verified Records Across Both Accounts)
-
-| Date | Account / Source | Type | Change |
-| :--- | :--- | :--- | :--- |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*, turns 1–56) | **Iteration 1 (Baseline)** | Initial `VictusRgbStudio` creation & core subsystems (headless tray, WMI `hpqBIntM`, Screen Ambilight, Music Visualizer, Preset Queue + lock, `GlassColorPicker`, `build.bat`). *Exact per-turn log truncated.* |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Fixed red line cutting across bright orb in `VictusRgbStudio.cs` by setting orb to 100% opaque (`MediaColor.FromRgb`) at `Panel.ZIndex="5"` and removing background *Currents* ripple lines. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Restored *Currents*-style diagonal ripple layer in `VictusRgbStudio.cs` on a non-interactive `<Canvas>` at `Panel.ZIndex="0"` behind the opaque orb (`Panel.ZIndex="2"`). |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | **Iteration 2** | WinUI 3 / smoked-glass visual pass: dynamic brightness-scaled orb opacity (`~49%` dim → `100%` opaque at peak), smoky translucent `OrbSmokeBase` (`#580A0D16` → `#22181E2E` WinUI 3 Acrylic tint, starting alpha `55` → `35`). *(3 orb-opacity sub-tweaks consolidated as Iteration 2.)* |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Major | Added `OrbRefraction` convex lens refraction layer clipped to the 156 px sphere in `VictusRgbStudio.cs`, bowing *Currents* lines outward and fading them to `0` at peak orb opacity. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Major | Replaced static straight ripple lines with `BuildCurrentsStreamlines()` fluid-dynamics streamlines (25 diagonal curves via potential-flow math + crimson-to-amber wake ribbon), generated once at window open. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Replaced jagged `PolyLineSegment` segments with Catmull-Rom cubic Bezier curves (`PointsToSmoothBezier`) for laminar top-right flow and smooth S-wave wake ripples. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Realigned `OrbRefraction` directly to fluid streamlines using convex lens magnification (`1 - 0.34 * (1 - (r/R)²)`) so lines meet cleanly at the orb rim. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Restored subtle top light-shine highlight across circular icon buttons, transport orbs, and bottom `PLAYER / COLORS / SYSTEM` glass pills. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Fixed double-ring icon artifact in `CircleIconBtn`, `TransportBtn`, and `DockTabBtn` by removing overlapping `DropShadowEffect` + extra white `<Ellipse>` bar and switching to a vertical sheen (`#38FFFFFF` → `#1CFFFFFF`) with a 1 px rim. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Restored live color-reactive button sheen (`LiveBtnBorder` / `LiveBtnBg`) via shared `LiveRimStop` and `LiveBgStop` gradient stops updating at 144 Hz from live orb `(R, G, B)`. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Major | Added proportional aspect-ratio-locked resizing (`270×471` to `520×907`) by wrapping the `390×680` layout in `<Viewbox Stretch="Uniform">` and hooking `WM_SIZING` in `WndProc`. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Moved `<Viewbox Stretch="Uniform">` inside `RootShell` so the frosted-glass background fills edge-to-edge during resize, and deepened the radial smoked-glass gradient (`#66485D9C` → `#900B0E17`). |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Switched `OnSourceInitialized` to native Win11 Acrylic (`DWMWA_SYSTEMBACKDROP_TYPE = 3`) with `DWMWA_BORDER_COLOR = 0xFFFFFFFE` and `AccentFlags = 0` fallback to block orange accent bleed and drag-frame bars. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Added `DWMWA_CAPTION_COLOR = 0xFFFFFFFE` and `WM_NCCALCSIZE` handling in `WndProc` to stop the orange accent top bar when focused. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Removed `MaxWidth` / `MaxHeight` caps squishing height on high-DPI displays, set default size to `360×628`, and added a `SizeChanged` aspect-ratio lock alongside `WM_SIZING`. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Switched back from `DWMWA_SYSTEMBACKDROP_TYPE` to `ACCENT_ENABLE_ACRYLICBLURBEHIND` (`AccentState = 4`, `AccentFlags = 0`, tint `0x66101420`) to keep translucency active when unfocused. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Switched to `ACCENT_ENABLE_BLURBEHIND` (`AccentState = 3`) to prevent solid-grey blur loss when unfocused, removed recursive `SizeChanged` width assignment fighting `WM_SIZING`, and enabled `UseLayoutRounding="True"`. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Removed `WindowChrome` and `DwmExtendFrameIntoClientArea(-1)`, using pure `WindowStyle.None` + `AccentState = 3` + `DWMWCP_ROUND`. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Switched to `ResizeMode.NoResize` (`360×628`) with a bottom-right diagonal `ResizeGrip` `Thumb` locking `390:680` proportions (`260×453` to `460×802`). |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Added `psapi.dll` `EmptyWorkingSet` alongside `SetProcessWorkingSetSize` on tray close and every ~45 s (`500` ticks) in background to trim managed and native RAM. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Added adaptive idle sleep timer, throttling background polling from `90 ms` to `500 ms` while `IsSleeping = true`. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Added on-demand disposal of Screen Ambilight's `32×18` GDI `Bitmap` and `Graphics` context whenever `ModeIndex != 6`. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Cached `_uiFrameAction` delegate inside `MainWindow` to eliminate `Action` closure allocations during ~11 Hz status updates. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Major | Implemented cached Snell's-law spherical optical orb lens (`RenderOpticalOrbLens`) into a frozen `156×156` `WriteableBitmap` (~97 KB) using `nz = √(1 - r²)`, RGB chromatic dispersion (`kR = 1 - 0.44·nz`, `kG = 1 - 0.41·nz`, `kB = 1 - 0.37·nz`), and Fresnel caustic `Math.Pow(1 - nz, 3.2) * 55`. |
-| 2026-11-23 | Account A (*CPU Idle Temp Spike Diagnosis*) | Minor | Reduced orb diameter by 5% (`156×156` → `148×148`) and realigned `RenderOpticalOrbLens()` capture region to `Rect(121, 94, 148, 148)`. |
-| 2026-11-24 | Account B (*File Editing Preparation*) | Minor | Restored chrome-orb `.ico` and updated `build.bat` to auto-detect `.ico`, delete old `.exe`, and refresh Windows Explorer icon cache via `ie4uinit.exe -ClearIconCache` + `-show`. |
-| 2026-11-24 | Account B (*File Editing Preparation*) | Minor | Removed cursor-tracking `MouseMove` glass logic so Liquid Glass elements react only to ambient RGB color; verified 11-item memory/COM/WMI optimization checklist. |
-| 2026-11-24 | Account B (*File Editing Preparation*) | **Iteration 3** | Foggy translucent Liquid Glass overhaul across transport buttons, icon buttons, dock tabs, status pill, cards, swatches (`ColorPill` + `SetSwatch`), and smoked orb (Flair glass gel-pen aesthetic). |
-| 2026-11-24 | Account B (*File Editing Preparation*) | Minor | Updated `build.bat` icon embedding reliability to prevent alternating cached lightbulb/orb icons between builds. |
-| 2026-11-24 | Account B (*VictusRgbStudio Liquid Glass Enhancement*) | Release prep | Prepared GitHub `v1.0.0` `README.md`, `.gitignore`, MIT License, and screenshot kit *(no code change)*. |
-| 2026-12-25–26 | Account B (*HP Victus Battery Limiter*) | Major | Added **Battery Doctor** tab (HP WMI `0x2B` charge limiter, live `%`/W/V/Health, bypass, stop/resume thresholds, Off-mode) & renamed project to **`VictusUtilities`**. |
-| 2026-12-25–26 | Account B (*HP Victus Battery Limiter*) | Major | Added **Keypress Flash Smooth `Rainbow` RGB cycle** toggle (`keyRgbCycle`, mutually exclusive with Randomize per key). |
-| 2026-12-25–26 | Account B (*HP Victus Battery Limiter*) | Minor | Added missing `using System.Collections.Generic;`, 4-path crash logging (`victus_utilities_crash.log`), and fixed `build_exe.bat` path quoting for apostrophes. |
-| 2026-12-25–26 | Account B (*HP Victus Battery Limiter*) | Minor | Aligned color & temp pills in equal 3-column `Grid` rows and encased **`Rainbow`** in a translucent VIBGYOR glass capsule. |
-| 2026-12-25–26 | Account B (*HP Victus Battery Limiter*) | Major | Added sequential **OMEN key → Calculator key** toggle shortcut (within 2 s) via read-only WMI `hpqBEvnt`. |
-| 2026-12-25–26 | Account B (*HP Victus Battery Limiter*) | Major | **Curated Patterns** overhaul: grouped 8 curated gradient presets into 1 draggable/lockable Preset Queue slot + conditional `Curated` & `Shuffle` pills + shuffle interval (`5 s–5 m`, default `30 s`, saved in `victus_utilities.cfg`) + drag-and-drop animations. |
-| 2026-12-25–26 | Account B (*HP Victus Battery Limiter*) | Major | Added fluid spring button physics (`AttachFluidMotionRecursive`) & smooth view transitions. |
-| 2026-12-25–26 | Account B (*HP Victus Battery Limiter*) | Minor | Fixed compile errors (`AttachFluidMotionRecursive` scope, `UpdateLockButtonVisual`), fixed overlapping views via `SetActiveView()`, and removed all legacy `VictusRgbStudio` cleanup code/scripts/UI. |
-| 2026-12-28 | Account B (*Discrete Command Execution Methods*) | Minor | Replaced `powershell.exe` & `schtasks.exe` subprocess calls with in-process Windows Task Scheduler COM (`Schedule.Service`) via reflection to eliminate console flashes. |
-| 2026-12-28 | Account B (*Discrete Command Execution Methods*) | Minor | Fixed Preset Queue bouncing-tile drag jitter (moved `DragOver`/`DragLeave`/`Drop` to stationary parent `_playlistItems` `StackPanel` with visual-index gap shifting), added `AppVersion` stamp (`V3_9_28`), removed stale `[C]` line from `README.md`, and added `CHANGELOG.md`. |
-| 2026-12-28 | Account B (*Discrete Command Execution Methods*) | Minor | Replaced stiff OLE `DragDrop.DoDragDrop` in Preset Queue with direct `MouseCapture` 1:1 cursor-tracking reorder (`ZIndex = 100`, lifted scale, zero text overlap, smooth neighbor parting), switched zip archive to flat root layout, and bumped version to `V3_9_29`. |
-| 2026-12-28 | Account B (*Discrete Command Execution Methods*) | Minor | Added `8 px` horizontal bleed to `PlaylistScroll` (`Margin="-8,0,-8,0"`) with matching inner margin on `PlaylistItems` (`Margin="8,4,8,12"`) so lifted `1.035×` dragged tiles never clip at the scroll edge; bumped version to `V3_9_30`. |
-| 2026-12-28 | Account B (*Discrete Command Execution Methods*) | Major | **Liquid Glass Tile Overhaul:** Upgraded every Preset Queue and Curated Patterns tile (plus inner padlock circles) to reuse the static buttons' 144 Hz live RGB optical stack (`LiveBtnBg`, `LiveBtnBorder`, `LiveTransportBg`, `LiveTransportBorder`, concentric `LiveInnerRimBrush` + `LiveInnerShineBrush` lens overlay, hover rim glow, and matching `8 px` scroll bleed on `CuratedItems`) with zero extra per-frame allocations; bumped version to `V3_10_30`. |
-| 2026-12-28 | Account B (*Discrete Command Execution Methods*) | Minor | Refined Preset Queue & Curated Patterns tiles to match the dark smoky ColorOS audio-player contour glow (`_tileBaseBrush`, `_tileActiveBaseBrush`, `_tileContourEdgeBrush`, `_tileInnerHaloBrush`, `_tileOuterRimBrush`) with live 144 Hz orb glow spilling inward from bottom & side edges; bumped version to `V3_10_31`. |
-| 2026-12-28 | Account B (*Discrete Command Execution Methods*) | Minor | Extended smoky dark contour glow to every `SoftPanel` card (`UpgradeSoftPanelsToContourGlow`) across Color Studio, Battery Doctor, and System; hue-normalized tile/panel glow to a calm constant average (`avgTileMix = 0.42`) so 100% brightness never blows out neon, while keeping main player round controls dynamically reactive with a `0.42` minimum glow floor; bumped version to `V3_10_32`. |
-
-| 2026-12-28 | Combined Audit (Check 1–3 + Notes) | Minor | Fixed stuck orange/amber tint by replacing XAML live brushes with C#-owned mutable brushes bound via `DynamicResource` (100% live 144 Hz orb sync across top 3 buttons, transport controls, and bottom 3 dock tabs; neutral charcoal when paused with zero leftover tint); removed `activeMix` dim-valley floor; darkened active dock tab pill dynamically for crisp text contrast; added `FocusVisualStyle='{x:Null}'` to all buttons/tabs; hid `BatteryScroll` scrollbar, added `ClipToBounds='True'` + clean bottom margin above dock row, increased right toggle clearance, and aligned `BattStopSlider` / `BattStartSlider` to identical `20..100` scales (safe `>=50%` stop clamp); upgraded `Done` & `Sync` pills to smoky contour glass; sharpened active tile separation in Preset Queue; added whole-player contour glow frame and Apple-style top/bottom edge fade scrims; added smooth low-brightness valley cross-fades in Modes `0`, `2`, and `11` to eliminate abrupt color jumps; bumped version to `V3_10_36`. |
-
-| 2026-12-28 | Visual Verification (V3_10_33 screenshots) | Minor | Reset orb fill and optical lens opacity cleanly to neutral dark charcoal on Pause (fixing leftover purple orb); added global smoky Liquid Glass `ToolTip` style (replacing default white Windows tooltip over header); softened whole-window contour frame to eliminate harsh top white edge; scoped top Apple-style fade scrim to `Row 0` so section titles like `Battery Doctor` stay crisp; boosted live orb-synced rim/tint reactivity on main player buttons, top 3 controls, and bottom 3 dock tabs; bumped version to `V3_10_36`. |
-
-| 2026-12-28 | Source Audit (Play/Pause desync bug) | Minor | Fixed real cross-thread Play/Pause icon desync: marked `IsRunning`, `IsSleeping`, and `IsDimmed` `volatile`, fired `FrameUpdated` immediately from `Start()`, `Stop()`, and Idle Sleep entry (so UI button, tray menu, and OMEN shortcut always sync instantly), removed the racy `Dispatcher.BeginInvoke(UpdatePlayState, Background)` in `BtnPlayPause.Click`, and guarded `OnEngineFrame` against overwriting `Paused` text when stopped; bumped version to `V3_10_36`. |
-
-| 2026-12-28 | Visual & Aesthetic Pass (17514.mp4) | Minor | Replaced template `DynamicResource` brushes on `CircleIconBtn`, `TransportBtn`, `DockTabBtn`, and `ColorPill` with direct C#-assigned mutable `SolidColorBrush`es (`_liveControlBg`, `_liveControlRim`, `_liveTransBgDirect`, `_liveTransRimDirect`) so ALL home-page buttons (top 3, transport 3, lock/palette/queue, and all 3 dock tabs) pulse live with the orb instead of only `RGB STUDIO`; deepened `_tileBaseBrush` / `_tileActiveBaseBrush` into true smoky dark glass centers with tight edge-only contour spill across Battery Doctor, System, Color Studio, Preset Queue, and Curated Patterns; converted `Inhibit`/`Hold`/`Keep`/`Auto`, `Auto-Start`, and Color Studio swatch pills to smoky dark glass with luminous rims; darkened `CleanToggle` OFF tracks for crisp alignment; dimmed `CurrentsCanvas` to `0.14` on secondary views; gently harmonized title/slider gradients with the live orb hue; wrapped `ViewSystem` in a hidden `ScrollViewer`; softened and tucked `ResizeGrip`; bumped version to `V3_10_36`. |
-
-| 2026-12-28 | Account B (`V3_10_37`) | Minor | Split lighting into two explicit categories per OBS markings: restored transparent Liquid Glass orbs with top-left specular shine for Category 1 controls (`CircleIconBtn`, `TransportBtn`, `DockTabBtn`, `Sync`/`Done` pills, `CleanToggle` ON-state track) synced at 144 Hz with a `0.30` minimum floor while keeping Category 2 tiles/cards in the calm smoky dark glass contour style (`avgTileMix = 0.42`); Pause now freezes on the current active orb color instead of resetting to neutral charcoal/amber; eliminated blank tab-switch flash (`Opacity 0.62 -> 1.0`, `130 ms`); boosted `VersionLabel` contrast (`#B0FFFFFF`); softened inactive `Preset Queue` lock circles. |
-
-| 2026-12-28 | Account B (`V3_10_38`) | Minor | Ported exact `VictusRgbStudio_15fb (1).zip` layered Liquid Glass gradient brushes and templates (`LiveBtnBorder`, `LiveBtnBg`, `LiveTransportBorder`, `LiveTransportBg`, `LiveInnerRimBrush`, `LiveInnerShineBrush`) back to Category 1 controls (`CircleIconBtn`, `TransportBtn`, `DockTabBtn`, `Sync`/`Done` header pills, `CleanToggle` ON-state) with `iconMix` floored at `avgTileMix = 0.42` so icons never go flat in dark valleys; removed flat `SolidColorBrush` overrides; fixed `SoftPanel` milky cards root cause by switching XAML style directly to `TileBaseBrush`/`TileOuterRimBrush` and walking `LogicalTreeHelper` in `UpgradeSoftPanelsToContourGlow` so every tab (`Battery Doctor`, `System`, `Color Studio`) matches `Preset Queue`'s smoky dark contour look; lifted `VersionLabel` contrast and bottom clearance (`#D8FFFFFF`, `Margin='4,8,4,14'`). |
-
-| 2026-12-28 | Account B (`V3_10_39`) | Minor | Restored exact raw-RGB frosted pearl-glass parity on Category 1 icons (`VictusRgbStudio_15fb` reference, floored gently at `0.28` instead of hue-boosting dark valleys to rusty red/brown); kept `CurrentsGlowText` as the static crisp frosted pink/violet-to-white gradient while keeping sliders dynamically tinted with the live orb hue; removed double-dimming on Category 2 smoky dark tile contour glow and lifted inner contour edge/halo opacities (`0.58`/`0.68`, `avgTileMix = 0.48`); added frosted opacity floor (`>= 216`, cool slate `#384052` before first play) on Pause so orange/amber wallpaper cannot bleed through; softened top/bottom dark fade scrims so icons and `VersionLabel` read cleanly; softened active `DockTabBtn` pill; removed 4 unused `CS0169` fields. |
-
-| 2026-12-28 | Account B (`V3_10_40`) | Minor | Restored exact `VictusRgbStudio_15fb (1).zip` player button response curve (`iconMix = Math.Min(1.0, Math.Max(r, Math.Max(g, b)) / 255.0)` with raw orb RGB, removing the `0.28` floor override) while keeping `V3_10_39` smoky dark contour tiles, Pause color hold with frosted opacity floor, softened scrims, static `CurrentsGlowText`, and zero `CS0169` warnings. |
-
-| 2026-12-28 | Account B (`V3_10_41`) | Minor | Fixed the blue-stuck player buttons bug by removing the orphaned `new LinearGradientBrush` / `new GradientStop` replacement block that disconnected `FindName()` stops from `CircleIconBtn`, `TransportBtn`, `DockTabBtn`, and `CleanToggle`; switched those templates to `StaticResource` bound directly to the live XAML brushes mutated in place at 144 Hz (including `Sync`/`Done` header pills); changed active dock tab highlight to pure subtle frosted shine enhancement over transparent glass (no self-glow); preserved `V3_10_40` edge/contour glow, live orb-tinted sliders, reactive streamlines, Pause color hold, and static `CurrentsGlowText`. |
-
-| 2026-12-28 | Versioning Update (`V4_10_11`) | Meta | Adopted reset-on-Major minor numbering (`Major` bump resets `Minor` to `0`, so the 11 minor updates since Major `10` become `10_11` instead of lifetime `41`) and promoted aesthetic iteration to **`V4`** (smoky dark contour glass inspired by ColorOS 17 + Liquid Glass UI). |
-
-| 2026-12-28 | Account B (`V4_10_12`) | Minor | Rounded outer window shell, contour rim frame, and top/bottom edge fade scrims to `CornerRadius='16'` (matching `SoftPanel` tiles instead of sharp corners); added toned-down colored edge contour glow (`PlayerEdgeGlow` with radial edge mask so the center stays clear around the orb) scoped strictly to the `RGB STUDIO` main panel (`_viewPlayer`) so it never bleeds into `Battery Doctor`, `System`, `Color Studio`, or `Preset Queue`. |
-
-| 2026-12-28 | Account B (`V4_10_13`) | Minor | Aligned outer shell/rim/scrims to `CornerRadius='10'` (matching Windows 11 `DWMWCP_ROUND` so sharp background corners no longer peek out); replaced `PlayerEdgeGlow` radial mask with an even 4-sided double-rim contour glow strictly on `RGB STUDIO`; upgraded `AmbientOrb` to more translucent tinted glass (`alpha 22–190` live, `>= 184` paused) with a multi-stop Fresnel outer rim and curved inner glass meniscus highlight arc. |
-
-| 2026-12-28 | Account B (`V4_10_14`) | Minor | Reverted `RootShell` & scrims to flush edges (`CornerRadius='0'`, no `ClipToBounds`) so Windows 11 native `DWMWCP_ROUND` clips corners cleanly without top clipping or corner gaps; restored `PlayerEdgeGlow`'s soft colored edge spill (`TileContourEdgeBrush` + radial `OpacityMask`, `Opacity='0.64'`) strictly on `RGB STUDIO`; synced `UpdatePlayState()` directly to `_dispR/G/B` so paused icons match the exact orb RGB with no stale lag; kept `V4_10_13` translucent Fresnel glass orb. |
-
-| 2026-12-28 | Account B (`V4_10_15`) | Minor | Matched outer shell/rim/scrims to Windows 11 native `DWMWCP_ROUND` radius (`CornerRadius='8'` outer, `7` inner) for flush rounded corners with zero clipping or corner gaps; fixed left-vs-right contour glow asymmetry (`_tileEdgeLeftStop` now matches `_tileEdgeRightStop` with full vibrant `hR/hG/hB`); added subtle sinusoidal breathing animation (`Opacity 0.42–0.70` / `0.56 ± 0.14`) to `PlayerEdgeGlow` on `RGB STUDIO`; nudged top bar padding down (`2 px`) and softened `ResizeGrip` (`Opacity='0.35'`). |
-
-| 2026-12-28 | Account B (`V4_10_16`) | Minor | Removed the concentric `144×144` inner meniscus border ring on `AmbientOrb` that created a visible perimeter seam; softened the single outer Fresnel rim (`BorderThickness='0.9'`, softer stops) and feathered the radial glass highlight so the orb blends seamlessly into its glow aura. Fixed `RgbEngine.Stop()` resetting the physical keyboard back to startup `OriginalTable` (default miku blue) on Pause — now calls `Wmi.SetAllZonesColor(OriginalTable, TargetR, TargetG, TargetB, out rc)` so the keyboard freezes on the exact color where the orb stopped. |
-
-| 2026-12-28 | Account B (`V4_10_17`) | Minor | Replaced hardcoded `Victus 15-fb3185AX` header and `15-fb3xxx` note with dynamic WMI `Win32_ComputerSystem.Model` detection (`FormatShortModelName`) and model-agnostic wording so the app cleanly supports all compatible 1-zone HP Victus laptops (with 4-zone HP OMEN 16 planned separately). Updated `README.md` and `HANDOFF.md` for GitHub publishing. |
+### Minor 17 — Fixes & Refinements
+- Fixed compile errors (`List`, `AttachFluidMotionRecursive`, `UpdateLockButtonVisual`) and added 4-path crash logging.
+- Fixed inline color pill alignment and updated `Rainbow` VIBGYOR pill styling.
+- Fixed view-overlap regression in `SetActiveView` and removed legacy `VictusRgbStudio` cleanup code.
+- Replaced `powershell.exe` / `schtasks.exe` subprocess calls with in-process Windows Task Scheduler COM (`Schedule.Service`) to eliminate console flashes.
+- Fixed Preset Queue drag-to-reorder jitter by moving `DragOver`/`Drop` hit-testing onto the stationary parent `StackPanel` with visual-index gap shifting.
+- Added 3-attempt retry with 15 ms backoff in `InvokeBios()` to handle transient `hpqBIntM` WMI mailbox contention.
 
 ---
 
-## Verified Totals (Combined Both Accounts)
+## Earlier Milestones (`VictusRgbStudio` / Pre-`V4_10`)
 
-- **Iteration:** `4` (`V4` — smoky dark contour glass mixing ColorOS 17 notification style + Liquid Glass UI)
-- **Major:** `10` (`4` from Account A + `6` from Account B)
-- **Minor (since Major `10`):** `17` (`0` reset rule active on future Major bumps; `47` lifetime minor tweaks total: `20` Account A + `27` Account B)
-- **Current Version:** **`V4_10_17`**
+- **RGB Studio (1-Zone WMI `0x20009`):** Implemented 18 reactive and ambient keyboard lighting modes, including Music Visualizer, Screen Ambilight, Thermal Gauge, Heartbeat, and Custom Palette Cycle.
+- **Acrylic-Style Glassmorphism UI:** Built translucent frameless WPF layout with dynamic RGB-synced accent tinting, optical orb visualization, and drag-and-drop Preset Queue.
+- **System & Power Controls:** Added configurable idle keyboard dimming, idle backlight sleep, tray auto-close timeout, and Windows startup task integration.
+- **Build & Packaging:** Added standalone `build_exe.bat` compilation script targeting Windows' built-in `.NET Framework 4.x` (`csc.exe`) with embedded application/tray icons.
+- **Scope Focus:** Standardized on supported 1-zone HP Victus WMI hardware; dropped legacy white-backlight and experimental 4-zone builds from the main branch.
