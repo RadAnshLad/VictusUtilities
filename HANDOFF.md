@@ -1,36 +1,48 @@
-# Handoff
+# Handoff (`V4_10_17`)
 
-Notes for picking up development on `VictusUtilities` (`V4_10_17`).
+Read this before editing `VictusUtilities.cs`. It covers the current state, visual rules, hard constraints, and known WPF pitfalls so working fixes do not get reverted.
 
-## What This Is
-Single-file C# WPF tray utility (`VictusUtilities.cs`) compiled with Windows' built-in `.NET Framework 4.x` (`csc.exe`). Handles 1-zone keyboard RGB (WMI `0x20009`) and battery charge limiting (WMI `0x2B`) in a frameless Acrylic-style glassmorphic window. Tested on HP Victus 15-fb3185AX.
+## 1. Project & Build Constraints
+- Target hardware: Supported 1-zone HP Victus models (dynamic `Win32_ComputerSystem.Model` header; 4-zone HP OMEN 16 planned later). Uses `hpqBIntM` WMI 1-zone RGB and HP WMI `0x2B` Battery Doctor charge limiting.
+- Compiler: Windows `.NET Framework 4.x` `csc.exe` via `build_exe.bat`. C# 5 syntax only (no `$"..."` interpolation, no `?.`, no `nameof()`, no `out var`).
+- Packaging: Always ship a nested `VictusUtilities.zip` with a single `VictusUtilities/` root folder containing `VictusUtilities.cs`, `VictusUtilities.ico`, `build_exe.bat`, `CHANGELOG.md`, `README.md`, and `HANDOFF.md`.
+- Versioning: `V<Iteration>_<Major>_<Minor>` (underscores, no dots). `Minor` resets to `0` when `Major` increments (e.g., `V4_10_17` -> next major = `V4_11_0`). `Iteration` `4` is the smoky dark contour glass / Acrylic-style glassmorphism UI. Update `AppVersion` in `VictusUtilities.cs`, `CHANGELOG.md`, `README.md`, and this header together.
+- Validation (when on Linux without `csc.exe`): Parse embedded XAML (`<Border xmlns='...`) with `xml.etree.ElementTree`, check `{`/`}` brace balance, and regex-check for zero C# 5 syntax violations. Note clearly that Windows `csc.exe` compilation was not run.
 
-## Repo Layout
-- `VictusUtilities.cs`: Everything (UI, WMI calls, tray/startup logic, 4-path crash logging).
-- `VictusUtilities.ico`: Embedded app and tray icon.
-- `build_exe.bat`: Compiles `VictusUtilities.exe` via `csc.exe`.
-- `README.md`: User-facing docs, compatibility notes, and credits.
-- `CHANGELOG.md`: Condensed dev history (pre-`V4_10_17` builds are summarized).
+## 2. Locked Design Rules (Two Lighting Categories)
 
-## Gotchas & Things Not To Break
-- Shared `hpqBIntM` WMI mailbox: `InvokeBios()` retries up to 3 times with a 15 ms backoff. Do not remove this; it prevents dropped calls when another tool (like Ohman or OmenCore) polls sensors or fans at the same time.
-- Battery Doctor (`0x2B`): Safe to run alongside other OGH replacements. Uses `Inhibit`, `Hold`, `Keep`, and `Auto` for shutdown/standby modes (`Inhibit` works cleanly on supported Victus boards). Keep the off-charge floor (`40%`) and Restore Auto on Exit logic intact.
-- RGB Studio (`0x20009`): Any other tool touching keyboard lighting will overwrite the color table. Leave lighting off/idle elsewhere when testing.
-- Windows Startup task: Uses in-process Task Scheduler COM (`Schedule.Service`). Do not swap this back to `powershell.exe` or `schtasks.exe` subprocesses or you will bring back console window flashes.
-- Preset Queue drag-and-drop: Hit-testing for `DragOver` and `Drop` lives on the stationary parent `StackPanel` with visual-index gap shifting. Moving it back onto individual tiles brings back bouncing jitter.
-- Legacy cleanup: Keep old `VictusRgbStudio` cleanup code out of the tree.
+### Category 1: Transparent Glass Controls (Shine Off the Orb)
+Covers:
+- Top bar (3): `BtnTestIcon` (Lightning), `BtnMin` (`-`), `BtnClose` (`X`)
+- Main transport (3): `BtnPrev`, `BtnPlayPause`, `BtnNext`
+- Bottom row (3): `BtnLockMode`, `BtnOpenColors`, `BtnPlaylist`
+- Bottom dock tabs (3): `BtnTabPlayer` (`RGB STUDIO`), `BtnTabBattery` (`BATTERY DOCTOR`), `BtnTabSystem` (`SYSTEM`)
+- Header pills: `BtnBattRefresh` (`Sync`), `BtnClosePlaylist`, `BtnCloseCurated`, `BtnCloseColors` (`Done`)
+- All `CleanToggle` switches across Battery Doctor, System, and Color Studio
 
-## Build & Release Workflow
-1. Double-click or run `build_exe.bat` to generate `VictusUtilities.exe`.
-2. Zip `VictusUtilities.exe`, `README.md`, and `CHANGELOG.md` into `VictusUtilities-v<version>.zip`.
-3. Create the GitHub release via CLI: `gh release create v<version> .\VictusUtilities-v<version>.zip --repo RadAnshLad/VictusUtilities --title "VictusUtilities v<version>" --notes "Release notes"`
+Rules:
+- Keep these transparent glass whose rim, diagonal edge, and top-left specular lens shine reflect the live orb's raw RGB color. Do not make their interiors opaque or look like self-glowing colored lamps.
+- Inactive dock tabs stay pure transparent glass (`alpha 0`). The active dock tab boosts the frosted white shine (`_tabActiveBg`, `alpha 36-58`).
+- Use the original XAML `StaticResource` brushes (`LiveBtnBorder`, `LiveBtnBg`, `LiveTransportBorder`, `LiveTransportBg`, `LiveInnerRimBrush`, `LiveInnerShineBrush`) and mutate the `GradientStop`s returned by `root.FindName(...)` in place.
 
-## Versioning
-`V<Iteration>_<Major>_<Minor>`
-- Iteration (`4`): UI rewrite.
-- Major (`10`): Feature milestone.
-- Minor (`17`): Fixes and tweaks (resets to `0` on a Major bump).
+### Category 2: Large Rectangular Tiles & Cards (Smoky Dark Contour)
+Covers: Battery Doctor cards, System cards, Color Studio cards, Preset Queue rows, Curated Patterns rows.
 
-## What's Next
-- 4-Zone RGB support: Needs a separate build/profile for 4-zone HP OMEN 16 keyboards.
-- Compatibility tracking: Log `hpqBIntM` `0x2B` results from other HP Victus/OMEN models as users open issues or PRs.
+Rules:
+- Keep the smoky dark glass core (`TileBaseBrush` / `TileOuterRimBrush`) with a visible colored edge contour glow (`avgTileMix = 0.48`, inner contour edge `Opacity = 0.58`, halo `Opacity = 0.68`).
+- Leave the current (`V4_10_17`) edge/contour glow, reactive streamlines (`CurrentsCanvas`), and live orb-tinted sliders (`CurrentsSliderGrad`) untouched.
+- Keep `CurrentsGlowText` as the static frosted pink/violet-to-white gradient (`#FFFFB8D2` -> `#FFE6CEFF` -> `#FFFFFFFF`) so icon glyphs stay crisp.
+
+## 3. Do Not Undo (Hard-Won Fixes & Pitfalls)
+1. Never replace XAML `Live*` brushes with `new LinearGradientBrush()` in C#. Doing so orphans the `ControlTemplate` brushes from `FindName()` stops and leaves every player button stuck on blue/indigo while the orb and sliders keep updating (fixed in `V3_10_41`).
+2. Never use opaque flat `SolidColorBrush` fills on Category 1 controls. That kills the transparent glass shine (reverted in `V3_10_38`).
+3. Never hue-boost Category 1 RGB to 255. Raw orb RGB keeps bright colors frosty pearl-glass and dark valleys cool neutral slate; hue-boosting dark valleys turns them rusty red/brown (reverted in `V3_10_39`).
+4. Never drop Pause orb opacity below `216`. Low alpha (`36`-`148`) over warm/orange wallpaper bleeds through as amber/brown. On Pause, hold the current RGB color with `pa >= 184` (or cool slate `#384052` before first play).
+5. Keep `SoftPanel` wired directly to `{DynamicResource TileBaseBrush}` / `{DynamicResource TileOuterRimBrush}` in XAML, and walk `LogicalTreeHelper` (not `VisualTreeHelper`) in `UpgradeSoftPanelsToContourGlow` so collapsed tabs do not stay milky white.
+6. Keep `IsRunning`, `IsSleeping`, and `IsDimmed` `volatile`, and keep `if (!_engine.IsRunning) return;` in `OnEngineFrame` and `OnUiRenderFrame` to prevent Play/Pause races.
+7. Keep top/bottom dark scrims softened (`#5A0A0D16` top, `#720A0D16` bottom `Height='68'`) so glass buttons and `VersionLabel` stay readable.
+
+## 4. Current Verification State (`V4_10_17`)
+- Embedded XAML valid (`55,590` chars), braces balanced (`852`/`852`), C# 5 checks clean (0 hits for `$"`, `?.`, `nameof`, `out var`), zero `CS0169` dead fields.
+- Pending visual check on Windows: verify all Category 1 buttons smoothly track the live orb color (not stuck on blue) and that the active dock tab reads as a subtle frosted shine boost.
+- Check `CHANGELOG.md` for chronological history. Note that earlier entries like `V3_10_36`-`V3_10_38` were superseded by `V3_10_39`-`V3_10_41`.
