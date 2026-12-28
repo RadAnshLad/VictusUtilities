@@ -1,4 +1,4 @@
-# VictusUtilities — Handoff (`V4_10_17`)
+# VictusUtilities Handoff (`V4_10_17`)
 
 Read this file first before editing `VictusUtilities.cs`. It captures the exact current state, locked aesthetic rules, hard technical constraints, and known WPF pitfalls so you don't accidentally revert working fixes.
 
