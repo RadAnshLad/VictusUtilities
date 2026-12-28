@@ -30,11 +30,11 @@ See [`CHANGELOG.md`](CHANGELOG.md) for the full chronological changelog across b
 2. Double-click `build_exe.bat` (compiles `VictusUtilities.exe` with Windows' built-in `.NET Framework 4.x` `csc.exe`).
 3. Press **`L`** to launch (automatically requests Admin for `hpqBIntM` WMI access).
 
-## Ohman Harmony Guide
-- **Battery Doctor (`0x2B`):** 100% safe alongside [P4R1H/Ohman](https://github.com/P4R1H/ohman) — Ohman does not implement battery charge limiting.
-- **Fans / Modes / Power / MUX:** Owned 100% by Ohman — `VictusUtilities` never writes those registers.
-- **RGB Studio (`0x20009`):** Both tools can write to the keyboard color table. Leave **Ohman's lighting disabled/idle** when using `RGB Studio` so they don't overwrite each other.
-- **Shared `hpqBIntM` mailbox:** `InvokeBios()` includes automatic 3-attempt retry with a 15 ms backoff for transient mailbox contention when Ohman polls sensors/fans at the same instant.
+## Compatibility with OMEN Gaming Hub Replacements
 
+* **Battery Doctor (`0x2B`):** Safe to run alongside lightweight OGH replacements (e.g., Ohman, OmenCore, etc.) — VictusUtilities only handles battery charge limiting here.
+* **Fans / Modes / Power / MUX:** Untouched by VictusUtilities — those registers stay 100% under your main fan/power control tool.
+* **RGB Studio (`0x20009`):** If your other utility also controls keyboard lighting, leave its lighting disabled/idle while using RGB Studio so they don't overwrite each other.
+* **Shared `hpqBIntM` mailbox:** `InvokeBios()` includes an automatic 3-attempt retry with a 15 ms backoff for transient mailbox contention when another tool polls sensors or fans at the same instant.
 ## Roadmap
 - **4-Zone RGB Support (Planned):** Separate build/profile for 4-zone HP OMEN 16 keyboards.
