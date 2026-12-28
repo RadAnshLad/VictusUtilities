@@ -1,6 +1,6 @@
 # VictusUtilities (`V4_10_17`)
 
-A unified, tray-first **supported 1-zone HP Victus models** companion combining **RGB Studio** (18 WMI keyboard lighting modes) and **Battery Doctor** (HP WMI `0x2B` battery charge limiter) with a **Liquid Glass** optical UI.
+A unified, tray-first **supported 1-zone HP Victus models** companion combining **RGB Studio** (18 WMI keyboard lighting modes) and **Battery Doctor** (HP WMI `0x2B` battery charge limiter) with a **Acrylic-style glassmorphic** optical UI.
 
 ## What's Included
 
